@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DakiTech - Infrastructure GPU Souveraine du Maroc</title>
+    <meta name="description" content="DakiTech - Premier fournisseur d'infrastructure cloud GPU souveraine au Maroc. Conformité DGSSI, NVIDIA H200, support local 24/7.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --accent-primary: #0891b2;
+            --accent-secondary: #7c3aed;
+            --accent-gradient: linear-gradient(135deg, #0891b2 0%, #7c3aed 100%);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border-color: rgba(0,0,0,0.08);
+            --glow-cyan: 0 0 40px rgba(8, 145, 178, 0.2);
+            --glow-purple: 0 0 40px rgba(124, 58, 237, 0.2);
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* RTL Support for Arabic */
+        html[dir="rtl"] body {
+            font-family: var(--font-arabic);
+        }
+
+        html[dir="rtl"] .hero-title,
+        html[dir="rtl"] .section-title,
+        html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 {
+            font-family: var(--font-arabic);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 2rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 2rem;
+            padding-left: 2rem;
+            border-left: 1px solid var(--border-color);
+        }
+
+        html[dir="rtl"] .lang-switcher {
+            margin-left: 0;
+            margin-right: 2rem;
+            padding-left: 0;
+            padding-right: 2rem;
+            border-left: none;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: white;
+        }
+
+        .nav-cta {
+            background: var(--accent-gradient);
+            color: white !important;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(8, 145, 178, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(8, 145, 178, 0.04) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(8, 145, 178, 0.1);
+            border: 1px solid rgba(8, 145, 178, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .gpu-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .gpu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .gpu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .gpu-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .gpu-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #00ff88;
+        }
+
+        .gpu-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .gpu-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .gpu-stat {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .gpu-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gpu-stat-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .gpu-bar {
+            margin-top: 1.5rem;
+        }
+
+        .gpu-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gpu-bar-track {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .gpu-bar-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 4px;
+            animation: barFill 2s ease-out;
+        }
+
+        @keyframes barFill {
+            from { width: 0; }
+        }
+
+        /* Floating elements */
+        .floating-chip {
+            position: absolute;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .floating-chip.chip-1 {
+            top: -20px;
+            right: 20%;
+            animation-delay: 0s;
+        }
+
+        .floating-chip.chip-2 {
+            bottom: 20%;
+            left: -40px;
+            animation-delay: 1s;
+        }
+
+        .floating-chip.chip-3 {
+            bottom: -10px;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Stats Banner */
+        .stats-banner {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            color: var(--accent-secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Value Props */
+        .values-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .value-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .value-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Services Section */
+        #services {
+            background: var(--bg-secondary);
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-gradient);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        html[dir="rtl"] .service-badge {
+            right: auto;
+            left: 1.5rem;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card .service-subtitle {
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent-primary);
+            font-weight: bold;
+        }
+
+        /* Use Cases */
+        .usecases-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .usecase-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .usecase-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-secondary);
+        }
+
+        .usecase-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .usecase-card h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .usecase-card p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Tech Partners */
+        #partners {
+            background: var(--bg-secondary);
+        }
+
+        .partners-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .partner-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .partner-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .partner-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .partner-logo.nvidia {
+            color: #76b900;
+        }
+
+        .partner-logo.nutanix {
+            color: #024da1;
+        }
+
+        .partner-type {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Why DakiTech */
+        .why-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .why-list {
+            list-style: none;
+        }
+
+        .why-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .why-item:last-child {
+            border-bottom: none;
+        }
+
+        .why-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 50px;
+        }
+
+        .why-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .why-visual {
+            position: relative;
+        }
+
+        .why-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .certification-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(8, 145, 178, 0.08);
+            border: 1px solid rgba(8, 145, 178, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .certification-badge .icon {
+            font-size: 2rem;
+        }
+
+        .certification-badge h5 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .certification-badge p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Team Section */
+        #team {
+            background: var(--bg-secondary);
+        }
+
+        .team-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .team-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-role {
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-desc {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Blog Preview */
+        .blog-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .blog-image {
+            height: 180px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .blog-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(8, 145, 178, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-form {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        html[dir="rtl"] .form-group {
+            text-align: right;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-item .icon {
+            font-size: 1.25rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .footer-column h5 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 1;
+            }
+
+            .hero-visual {
+                order: 2;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .usecases-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .why-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .lang-switcher {
+                margin-left: 0;
+                padding-left: 0;
+                border-left: none;
+            }
+
+            html[dir="rtl"] .lang-switcher {
+                margin-right: 0;
+                padding-right: 0;
+                border-right: none;
+            }
+
+            .values-grid,
+            .usecases-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .floating-chip {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#7c3aed"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="46" height="46" rx="10" stroke="url(#logoGradient)" stroke-width="2" fill="none"/>
+                    <path d="M12 15h8c6 0 10 4 10 10s-4 10-10 10h-8V15z" fill="url(#logoGradient)"/>
+                    <rect x="28" y="15" width="4" height="20" fill="url(#logoGradient)"/>
+                    <rect x="28" y="15" width="12" height="4" fill="url(#logoGradient)"/>
+                </svg>
+                <span class="logo-text">DakiTech</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#services" data-i18n="nav.services">Services</a>
+                <a href="#solutions" data-i18n="nav.solutions">Solutions</a>
+                <a href="#why" data-i18n="nav.why">Pourquoi nous</a>
+                <a href="#partners" data-i18n="nav.partners">Partenaires</a>
+                <a href="#blog" data-i18n="nav.blog">Actualités</a>
+                <a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact</a>
+                
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ar">ع</button>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span data-i18n="hero.badge">Première infrastructure GPU souveraine au Maroc</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span data-i18n="hero.title1">La puissance de l'IA,</span><br>
+                    <span class="highlight" data-i18n="hero.title2">hébergée au Maroc</span>
+                </h1>
+                
+                <p class="hero-subtitle" data-i18n="hero.subtitle">
+                    Infrastructure cloud GPU de nouvelle génération. Conformité DGSSI. 
+                    Vos données restent sur le territoire marocain.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Contactez-nous</a>
+                    <a href="#services" class="btn btn-secondary" data-i18n="hero.cta2">Découvrir nos offres →</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="gpu-card">
+                    <div class="gpu-header">
+                        <span class="gpu-title">NVIDIA H200</span>
+                        <span class="gpu-status" data-i18n="hero.gpuStatus">Opérationnel</span>
+                    </div>
+                    
+                    <div class="gpu-stats">
+                        <div class="gpu-stat">
+                            <div class="gpu-stat-label">VRAM</div>
+                            <div class="gpu-stat-value">141 GB</div>
+                        </div>
+                        <div class="gpu-stat">
+                            <div class="gpu-stat-label">HBM3e</div>
+                            <div class="gpu-stat-value">4.8 TB/s</div>
+                        </div>
+                        <div class="gpu-stat">
+                            <div class="gpu-stat-label">TFLOPs FP8</div>
+                            <div class="gpu-stat-value">3,958</div>
+                        </div>
+                        <div class="gpu-stat">
+                            <div class="gpu-stat-label">InfiniBand</div>
+                            <div class="gpu-stat-value">400 Gb/s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="gpu-bar">
+                        <div class="gpu-bar-label">
+                            <span data-i18n="hero.gpuAvail">Disponibilité</span>
+                            <span>99.9%</span>
+                        </div>
+                        <div class="gpu-bar-track">
+                            <div class="gpu-bar-fill" style="width: 99.9%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="floating-chip chip-1">🔒 Conforme DNSSI</div>
+                <div class="floating-chip chip-2">⚡ Low Latency</div>
+                <div class="floating-chip chip-3">🇲🇦 Data Residency</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <div class="stats-banner">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">141 GB</div>
+                <div class="stat-label" data-i18n="stats.vram">VRAM HBM3e par GPU</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">400 Gb/s</div>
+                <div class="stat-label" data-i18n="stats.infiniband">InfiniBand NDR</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label" data-i18n="stats.uptime">SLA Uptime garanti</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label" data-i18n="stats.support">Support local</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Value Proposition -->
+    <section id="values">
+        <div class="section-header">
+            <span class="section-badge" data-i18n="values.badge">Nos avantages</span>
+            <h2 class="section-title" data-i18n="values.title">Pourquoi choisir DakiTech ?</h2>
+            <p class="section-subtitle" data-i18n="values.subtitle">
+                Une infrastructure conçue pour les exigences des entreprises marocaines
+            </p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🔒</div>
+                <h3 data-i18n="values.card1.title">Souveraineté des données</h3>
+                <p data-i18n="values.card1.desc">
+                    Vos données restent au Maroc. Conformité totale avec les exigences DGSSI 
+                    et les réglementations locales de protection des données.
+                </p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">⚡</div>
+                <h3 data-i18n="values.card2.title">Performance maximale</h3>
+                <p data-i18n="values.card2.desc">
+                    GPUs NVIDIA H200 de dernière génération avec 141 GB HBM3e et connectivité 
+                    InfiniBand 400 Gb/s pour vos workloads les plus exigeants.
+                </p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">🛡️</div>
+                <h3 data-i18n="values.card3.title">Support local 24/7</h3>
+                <p data-i18n="values.card3.desc">
+                    Équipe technique basée au Maroc, support en français et arabe, 
+                    temps de réponse garanti et accompagnement personnalisé.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header">
+            <span class="section-badge" data-i18n="services.badge">Nos offres</span>
+            <h2 class="section-title" data-i18n="services.title">Solutions GPU flexibles</h2>
+            <p class="section-subtitle" data-i18n="services.subtitle">
+                Des formules adaptées à chaque besoin, du développement à la production
+            </p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-badge" data-i18n="services.dedicated">Dédié</span>
+                <div class="service-icon">🖥️</div>
+                <h3 data-i18n="services.pool1.title">Bare Metal</h3>
+                <p class="service-subtitle" data-i18n="services.pool1.subtitle">GPU dédié exclusif</p>
+                <p data-i18n="services.pool1.desc">
+                    Accès exclusif à des GPUs H200 complets pour vos workloads critiques 
+                    nécessitant performance maximale et isolation totale.
+                </p>
+                <ul class="service-features">
+                    <li data-i18n="services.pool1.f1">GPU H200 dédié (141 GB VRAM)</li>
+                    <li data-i18n="services.pool1.f2">Latence ultra-faible garantie</li>
+                    <li data-i18n="services.pool1.f3">Isolation physique complète</li>
+                    <li data-i18n="services.pool1.f4">SLA 99.9% avec pénalités</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-badge" data-i18n="services.shared">Partagé</span>
+                <div class="service-icon">⏱️</div>
+                <h3 data-i18n="services.pool2.title">Time-Sliced</h3>
+                <p class="service-subtitle" data-i18n="services.pool2.subtitle">Accès planifié</p>
+                <p data-i18n="services.pool2.desc">
+                    Plages horaires réservées sur GPUs partagés. Idéal pour le training 
+                    de modèles et les jobs batch planifiés.
+                </p>
+                <ul class="service-features">
+                    <li data-i18n="services.pool2.f1">Créneaux de 4h/8h/12h réservables</li>
+                    <li data-i18n="services.pool2.f2">Accès complet pendant votre slot</li>
+                    <li data-i18n="services.pool2.f3">Parfait pour training ML/DL</li>
+                    <li data-i18n="services.pool2.f4">Coût optimisé vs. dédié</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-badge" data-i18n="services.virtual">Virtuel</span>
+                <div class="service-icon">🧩</div>
+                <h3 data-i18n="services.pool3.title">vGPU / MIG</h3>
+                <p class="service-subtitle" data-i18n="services.pool3.subtitle">Partitions virtuelles</p>
+                <p data-i18n="services.pool3.desc">
+                    Partitions GPU virtualisées avec NVIDIA MIG. Solution économique 
+                    pour développement, tests et inférence légère.
+                </p>
+                <ul class="service-features">
+                    <li data-i18n="services.pool3.f1">Partitions de 6 à 48 GB VRAM</li>
+                    <li data-i18n="services.pool3.f2">Isolation garantie par hardware</li>
+                    <li data-i18n="services.pool3.f3">Idéal dev/test et inférence</li>
+                    <li data-i18n="services.pool3.f4">Scalabilité instantanée</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <span class="service-badge" data-i18n="services.flex">Flexible</span>
+                <div class="service-icon">💳</div>
+                <h3 data-i18n="services.ondemand.title">On-Demand</h3>
+                <p class="service-subtitle" data-i18n="services.ondemand.subtitle">Paiement à l'usage</p>
+                <p data-i18n="services.ondemand.desc">
+                    Facturation à l'heure pour une flexibilité maximale. Démarrez en 
+                    minutes, arrêtez quand vous voulez.
+                </p>
+                <ul class="service-features">
+                    <li data-i18n="services.ondemand.f1">Facturation à l'heure précise</li>
+                    <li data-i18n="services.ondemand.f2">Provisioning en &lt;5 minutes</li>
+                    <li data-i18n="services.ondemand.f3">Pas d'engagement minimum</li>
+                    <li data-i18n="services.ondemand.f4">Scalabilité burst</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="solutions">
+        <div class="section-header">
+            <span class="section-badge" data-i18n="usecases.badge">Cas d'usage</span>
+            <h2 class="section-title" data-i18n="usecases.title">Solutions par secteur</h2>
+            <p class="section-subtitle" data-i18n="usecases.subtitle">
+                Des entreprises marocaines de tous secteurs nous font confiance
+            </p>
+        </div>
+        
+        <div class="usecases-grid">
+            <div class="usecase-card">
+                <div class="usecase-icon">🏦</div>
+                <h4 data-i18n="usecases.finance.title">Banques & Finance</h4>
+                <p data-i18n="usecases.finance.desc">Scoring, détection de fraude, analyse de risques</p>
+            </div>
+            
+            <div class="usecase-card">
+                <div class="usecase-icon">🏛️</div>
+                <h4 data-i18n="usecases.gov.title">Gouvernement</h4>
+                <p data-i18n="usecases.gov.desc">E-gov, analyse documentaire, services citoyens</p>
+            </div>
+            
+            <div class="usecase-card">
+                <div class="usecase-icon">💊</div>
+                <h4 data-i18n="usecases.pharma.title">Pharma & Santé</h4>
+                <p data-i18n="usecases.pharma.desc">Imagerie médicale, R&D, diagnostic IA</p>
+            </div>
+            
+            <div class="usecase-card">
+                <div class="usecase-icon">🏭</div>
+                <h4 data-i18n="usecases.manufacturing.title">Manufacturing</h4>
+                <p data-i18n="usecases.manufacturing.desc">Contrôle qualité, maintenance prédictive</p>
+            </div>
+            
+            <div class="usecase-card">
+                <div class="usecase-icon">🎓</div>
+                <h4 data-i18n="usecases.research.title">Recherche</h4>
+                <p data-i18n="usecases.research.desc">HPC, simulation, training de modèles</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why DakiTech -->
+    <section id="why">
+        <div class="why-content">
+            <div class="why-list-container">
+                <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                    <span class="section-badge" data-i18n="why.badge">Notre différence</span>
+                    <h2 class="section-title" data-i18n="why.title">L'avantage DakiTech</h2>
+                </div>
+                
+                <ul class="why-list">
+                    <li class="why-item">
+                        <span class="why-number">01</span>
+                        <div>
+                            <h4 data-i18n="why.item1.title">Infrastructure 100% marocaine</h4>
+                            <p data-i18n="why.item1.desc">Datacenter souverain, équipe locale, données qui ne quittent jamais le territoire.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <span class="why-number">02</span>
+                        <div>
+                            <h4 data-i18n="why.item2.title">Technologie de pointe</h4>
+                            <p data-i18n="why.item2.desc">NVIDIA H200, Nutanix HCI, InfiniBand - les mêmes standards que les hyperscalers mondiaux.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <span class="why-number">03</span>
+                        <div>
+                            <h4 data-i18n="why.item3.title">Accompagnement expert</h4>
+                            <p data-i18n="why.item3.desc">De l'architecture à la mise en production, nos ingénieurs vous accompagnent.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <span class="why-number">04</span>
+                        <div>
+                            <h4 data-i18n="why.item4.title">Tarification transparente</h4>
+                            <p data-i18n="why.item4.desc">Pas de frais cachés, pas de surprises. Devis personnalisé selon vos besoins réels.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="why-visual">
+                <div class="why-card">
+                    <div class="certification-badge">
+                        <span class="icon">🛡️</span>
+                        <div>
+                            <h5 data-i18n="why.cert.title">Conformité DGSSI</h5>
+                            <p data-i18n="why.cert.desc">Référentiel sécurité nationale</p>
+                        </div>
+                    </div>
+                    
+                    <div class="certification-badge">
+                        <span class="icon">🔐</span>
+                        <div>
+                            <h5 data-i18n="why.iso.title">ISO 27001</h5>
+                            <p data-i18n="why.iso.desc">Management de la sécurité</p>
+                        </div>
+                    </div>
+                    
+                    <div class="certification-badge">
+                        <span class="icon">🇲🇦</span>
+                        <div>
+                            <h5 data-i18n="why.residency.title">Data Residency</h5>
+                            <p data-i18n="why.residency.desc">Données 100% au Maroc</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Partners -->
+    <section id="partners">
+        <div class="section-header">
+            <span class="section-badge" data-i18n="partners.badge">Écosystème</span>
+            <h2 class="section-title" data-i18n="partners.title">Partenaires technologiques</h2>
+            <p class="section-subtitle" data-i18n="partners.subtitle">
+                Nous travaillons avec les leaders mondiaux de l'infrastructure
+            </p>
+        </div>
+        
+        <div class="partners-grid">
+            <div class="partner-card">
+                <span class="partner-logo nvidia">NVIDIA</span>
+                <span class="partner-type" data-i18n="partners.nvidia">GPU & AI Enterprise</span>
+            </div>
+            
+            <div class="partner-card">
+                <span class="partner-logo nutanix">NUTANIX</span>
+                <span class="partner-type" data-i18n="partners.nutanix">Hyperconverged Infrastructure</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team">
+        <div class="section-header">
+            <span class="section-badge" data-i18n="team.badge">Notre équipe</span>
+            <h2 class="section-title" data-i18n="team.title">Des experts à votre service</h2>
+            <p class="section-subtitle" data-i18n="team.subtitle">
+                Une équipe pluridisciplinaire passionnée par l'infrastructure cloud
+            </p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👨‍💼</div>
+                <h4 data-i18n="team.ceo.name">Direction</h4>
+                <p class="team-role" data-i18n="team.ceo.role">Leadership & Stratégie</p>
+                <p class="team-desc" data-i18n="team.ceo.desc">Vision, partenariats et développement business</p>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <h4 data-i18n="team.tech.name">Équipe Technique</h4>
+                <p class="team-role" data-i18n="team.tech.role">Infrastructure & DevOps</p>
+                <p class="team-desc" data-i18n="team.tech.desc">Architecture, déploiement et opérations 24/7</p>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-avatar">🛡️</div>
+                <h4 data-i18n="team.security.name">Sécurité</h4>
+                <p class="team-role" data-i18n="team.security.role">SecOps & Compliance</p>
+                <p class="team-desc" data-i18n="team.security.desc">Cybersécurité, conformité DGSSI, audits</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Preview -->
+    <section id="blog">
+        <div class="section-header">
+            <span class="section-badge" data-i18n="blog.badge">Actualités</span>
+            <h2 class="section-title" data-i18n="blog.title">Dernières nouvelles</h2>
+            <p class="section-subtitle" data-i18n="blog.subtitle">
+                Restez informés des évolutions de l'infrastructure IA au Maroc
+            </p>
+        </div>
+        
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image">🚀</div>
+                <div class="blog-content">
+                    <p class="blog-date" data-i18n="blog.post1.date">Novembre 2025</p>
+                    <h4 data-i18n="blog.post1.title">Lancement de DakiTech : Le Maroc entre dans l'ère du GPU souverain</h4>
+                    <p data-i18n="blog.post1.excerpt">Première infrastructure cloud GPU conforme DGSSI au Maroc...</p>
+                </div>
+            </div>
+            
+            <div class="blog-card">
+                <div class="blog-image">🔬</div>
+                <div class="blog-content">
+                    <p class="blog-date" data-i18n="blog.post2.date">Novembre 2025</p>
+                    <h4 data-i18n="blog.post2.title">NVIDIA H200 : La nouvelle référence pour l'IA générative</h4>
+                    <p data-i18n="blog.post2.excerpt">141 GB de VRAM HBM3e et 4.8 TB/s de bande passante...</p>
+                </div>
+            </div>
+            
+            <div class="blog-card">
+                <div class="blog-image">🏛️</div>
+                <div class="blog-content">
+                    <p class="blog-date" data-i18n="blog.post3.date">Octobre 2025</p>
+                    <h4 data-i18n="blog.post3.title">Souveraineté numérique : Enjeux pour les entreprises marocaines</h4>
+                    <p data-i18n="blog.post3.excerpt">Pourquoi la résidence des données est cruciale pour votre business...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="contact.badge">Contact</span>
+                <h2 class="section-title" data-i18n="contact.title">Parlons de votre projet</h2>
+                <p class="section-subtitle" data-i18n="contact.subtitle">
+                    Notre équipe vous répond sous 24h pour un devis personnalisé
+                </p>
+            </div>
+            
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name" data-i18n="contact.form.name">Nom complet *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" data-i18n="contact.form.email">Email professionnel *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company" data-i18n="contact.form.company">Entreprise</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sector" data-i18n="contact.form.sector">Secteur</label>
+                        <select id="sector" name="sector">
+                            <option value="" data-i18n="contact.form.sectorPlaceholder">Sélectionnez...</option>
+                            <option value="finance" data-i18n="contact.form.sectorFinance">Banque & Finance</option>
+                            <option value="gov" data-i18n="contact.form.sectorGov">Gouvernement</option>
+                            <option value="pharma" data-i18n="contact.form.sectorPharma">Pharma & Santé</option>
+                            <option value="manufacturing" data-i18n="contact.form.sectorManuf">Manufacturing</option>
+                            <option value="research" data-i18n="contact.form.sectorResearch">Recherche & Éducation</option>
+                            <option value="other" data-i18n="contact.form.sectorOther">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="message" data-i18n="contact.form.message">Décrivez votre projet *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="form-submit" data-i18n="contact.form.submit">
+                    Envoyer ma demande
+                </button>
+            </form>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="icon">📧</span>
+                    <span>contact@dakitech.ma</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <span>Casablanca, Maroc</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="46" height="46" rx="10" stroke="url(#logoGradient)" stroke-width="2" fill="none"/>
+                            <path d="M12 15h8c6 0 10 4 10 10s-4 10-10 10h-8V15z" fill="url(#logoGradient)"/>
+                            <rect x="28" y="15" width="4" height="20" fill="url(#logoGradient)"/>
+                            <rect x="28" y="15" width="12" height="4" fill="url(#logoGradient)"/>
+                        </svg>
+                        <span class="logo-text">DakiTech</span>
+                    </a>
+                    <p data-i18n="footer.desc">Infrastructure GPU souveraine de nouvelle génération pour les entreprises marocaines.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h5 data-i18n="footer.services">Services</h5>
+                    <ul>
+                        <li><a href="#services" data-i18n="footer.bareMetal">Bare Metal</a></li>
+                        <li><a href="#services" data-i18n="footer.timeSliced">Time-Sliced</a></li>
+                        <li><a href="#services" data-i18n="footer.vgpu">vGPU / MIG</a></li>
+                        <li><a href="#services" data-i18n="footer.onDemand">On-Demand</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h5 data-i18n="footer.company">Entreprise</h5>
+                    <ul>
+                        <li><a href="#why" data-i18n="footer.about">À propos</a></li>
+                        <li><a href="#team" data-i18n="footer.team">Équipe</a></li>
+                        <li><a href="#partners" data-i18n="footer.partners">Partenaires</a></li>
+                        <li><a href="#blog" data-i18n="footer.blog">Actualités</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h5 data-i18n="footer.resources">Ressources</h5>
+                    <ul>
+                        <li><a href="#" data-i18n="footer.documentation">Documentation</a></li>
+                        <li><a href="#" data-i18n="footer.status">Status</a></li>
+                        <li><a href="#contact" data-i18n="footer.support">Support</a></li>
+                        <li><a href="#contact" data-i18n="footer.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 DakiTech. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+                <div class="footer-legal">
+                    <a href="#" data-i18n="footer.privacy">Confidentialité</a>
+                    <a href="#" data-i18n="footer.terms">CGU</a>
+                    <a href="#" data-i18n="footer.legal">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            fr: {
+                // Navigation
+                "nav.services": "Services",
+                "nav.solutions": "Solutions",
+                "nav.why": "Pourquoi nous",
+                "nav.partners": "Partenaires",
+                "nav.blog": "Actualités",
+                "nav.contact": "Contact",
+                
+                // Hero
+                "hero.badge": "Première infrastructure GPU souveraine au Maroc",
+                "hero.title1": "La puissance de l'IA,",
+                "hero.title2": "hébergée au Maroc",
+                "hero.subtitle": "Infrastructure cloud GPU de nouvelle génération. Conformité DGSSI. Vos données restent sur le territoire marocain.",
+                "hero.cta1": "Contactez-nous",
+                "hero.cta2": "Découvrir nos offres →",
+                "hero.gpuStatus": "Opérationnel",
+                "hero.gpuAvail": "Disponibilité",
+                
+                // Stats
+                "stats.vram": "VRAM HBM3e par GPU",
+                "stats.infiniband": "InfiniBand NDR",
+                "stats.uptime": "SLA Uptime garanti",
+                "stats.support": "Support local",
+                
+                // Values
+                "values.badge": "Nos avantages",
+                "values.title": "Pourquoi choisir DakiTech ?",
+                "values.subtitle": "Une infrastructure conçue pour les exigences des entreprises marocaines",
+                "values.card1.title": "Souveraineté des données",
+                "values.card1.desc": "Vos données restent au Maroc. Conformité totale avec la DNSSI, la Loi 05-20 et les réglementations locales de protection des données.",
+                "values.card2.title": "Performance maximale",
+                "values.card2.desc": "GPUs NVIDIA H200 de dernière génération avec 141 GB HBM3e et connectivité InfiniBand 400 Gb/s pour vos workloads les plus exigeants.",
+                "values.card3.title": "Support local 24/7",
+                "values.card3.desc": "Équipe technique basée au Maroc, support en français et arabe, temps de réponse garanti et accompagnement personnalisé.",
+                
+                // Services
+                "services.badge": "Nos offres",
+                "services.title": "Solutions GPU flexibles",
+                "services.subtitle": "Des formules adaptées à chaque besoin, du développement à la production",
+                "services.dedicated": "Dédié",
+                "services.shared": "Partagé",
+                "services.virtual": "Virtuel",
+                "services.flex": "Flexible",
+                "services.pool1.title": "Bare Metal",
+                "services.pool1.subtitle": "GPU dédié exclusif",
+                "services.pool1.desc": "Accès exclusif à des GPUs H200 complets pour vos workloads critiques nécessitant performance maximale et isolation totale.",
+                "services.pool1.f1": "GPU H200 dédié (141 GB VRAM)",
+                "services.pool1.f2": "Latence ultra-faible garantie",
+                "services.pool1.f3": "Isolation physique complète",
+                "services.pool1.f4": "SLA 99.9% avec pénalités",
+                "services.pool2.title": "Time-Sliced",
+                "services.pool2.subtitle": "Accès planifié",
+                "services.pool2.desc": "Plages horaires réservées sur GPUs partagés. Idéal pour le training de modèles et les jobs batch planifiés.",
+                "services.pool2.f1": "Créneaux de 4h/8h/12h réservables",
+                "services.pool2.f2": "Accès complet pendant votre slot",
+                "services.pool2.f3": "Parfait pour training ML/DL",
+                "services.pool2.f4": "Coût optimisé vs. dédié",
+                "services.pool3.title": "vGPU / MIG",
+                "services.pool3.subtitle": "Partitions virtuelles",
+                "services.pool3.desc": "Partitions GPU virtualisées avec NVIDIA MIG. Solution économique pour développement, tests et inférence légère.",
+                "services.pool3.f1": "Partitions de 6 à 48 GB VRAM",
+                "services.pool3.f2": "Isolation garantie par hardware",
+                "services.pool3.f3": "Idéal dev/test et inférence",
+                "services.pool3.f4": "Scalabilité instantanée",
+                "services.ondemand.title": "On-Demand",
+                "services.ondemand.subtitle": "Paiement à l'usage",
+                "services.ondemand.desc": "Facturation à l'heure pour une flexibilité maximale. Démarrez en minutes, arrêtez quand vous voulez.",
+                "services.ondemand.f1": "Facturation à l'heure précise",
+                "services.ondemand.f2": "Provisioning en <5 minutes",
+                "services.ondemand.f3": "Pas d'engagement minimum",
+                "services.ondemand.f4": "Scalabilité burst",
+                
+                // Use Cases
+                "usecases.badge": "Cas d'usage",
+                "usecases.title": "Solutions par secteur",
+                "usecases.subtitle": "Des entreprises marocaines de tous secteurs nous font confiance",
+                "usecases.finance.title": "Banques & Finance",
+                "usecases.finance.desc": "Scoring, détection de fraude, analyse de risques",
+                "usecases.gov.title": "Gouvernement",
+                "usecases.gov.desc": "E-gov, analyse documentaire, services citoyens",
+                "usecases.pharma.title": "Pharma & Santé",
+                "usecases.pharma.desc": "Imagerie médicale, R&D, diagnostic IA",
+                "usecases.manufacturing.title": "Manufacturing",
+                "usecases.manufacturing.desc": "Contrôle qualité, maintenance prédictive",
+                "usecases.research.title": "Recherche",
+                "usecases.research.desc": "HPC, simulation, training de modèles",
+                
+                // Why
+                "why.badge": "Notre différence",
+                "why.title": "L'avantage DakiTech",
+                "why.item1.title": "Infrastructure 100% marocaine",
+                "why.item1.desc": "Datacenter souverain, équipe locale, données qui ne quittent jamais le territoire.",
+                "why.item2.title": "Technologie de pointe",
+                "why.item2.desc": "NVIDIA H200, Nutanix HCI, InfiniBand - les mêmes standards que les hyperscalers mondiaux.",
+                "why.item3.title": "Accompagnement expert",
+                "why.item3.desc": "De l'architecture à la mise en production, nos ingénieurs vous accompagnent.",
+                "why.item4.title": "Tarification transparente",
+                "why.item4.desc": "Pas de frais cachés, pas de surprises. Devis personnalisé selon vos besoins réels.",
+                "why.cert.title": "Conforme DNSSI",
+                "why.cert.desc": "Directive Nationale de Sécurité des SI",
+                "why.iso.title": "ISO 27001",
+                "why.iso.desc": "Management de la sécurité",
+                "why.residency.title": "Data Residency",
+                "why.residency.desc": "Données 100% au Maroc",
+                
+                // Partners
+                "partners.badge": "Écosystème",
+                "partners.title": "Partenaires technologiques",
+                "partners.subtitle": "Nous travaillons avec les leaders mondiaux de l'infrastructure",
+                "partners.nvidia": "GPU & AI Enterprise",
+                "partners.nutanix": "Hyperconverged Infrastructure",
+                
+                // Team
+                "team.badge": "Notre équipe",
+                "team.title": "Des experts à votre service",
+                "team.subtitle": "Une équipe pluridisciplinaire passionnée par l'infrastructure cloud",
+                "team.ceo.name": "Direction",
+                "team.ceo.role": "Leadership & Stratégie",
+                "team.ceo.desc": "Vision, partenariats et développement business",
+                "team.tech.name": "Équipe Technique",
+                "team.tech.role": "Infrastructure & DevOps",
+                "team.tech.desc": "Architecture, déploiement et opérations 24/7",
+                "team.security.name": "Sécurité",
+                "team.security.role": "SecOps & Compliance",
+                "team.security.desc": "Cybersécurité, conformité DNSSI & Loi 05-20, audits",
+                
+                // Blog
+                "blog.badge": "Actualités",
+                "blog.title": "Dernières nouvelles",
+                "blog.subtitle": "Restez informés des évolutions de l'infrastructure IA au Maroc",
+                "blog.post1.date": "Novembre 2025",
+                "blog.post1.title": "Lancement de DakiTech : Le Maroc entre dans l'ère du GPU souverain",
+                "blog.post1.excerpt": "Première infrastructure cloud GPU conforme DGSSI au Maroc...",
+                "blog.post2.date": "Novembre 2025",
+                "blog.post2.title": "NVIDIA H200 : La nouvelle référence pour l'IA générative",
+                "blog.post2.excerpt": "141 GB de VRAM HBM3e et 4.8 TB/s de bande passante...",
+                "blog.post3.date": "Octobre 2025",
+                "blog.post3.title": "Souveraineté numérique : Enjeux pour les entreprises marocaines",
+                "blog.post3.excerpt": "Pourquoi la résidence des données est cruciale pour votre business...",
+                
+                // Contact
+                "contact.badge": "Contact",
+                "contact.title": "Parlons de votre projet",
+                "contact.subtitle": "Notre équipe vous répond sous 24h pour un devis personnalisé",
+                "contact.form.name": "Nom complet *",
+                "contact.form.email": "Email professionnel *",
+                "contact.form.company": "Entreprise",
+                "contact.form.sector": "Secteur",
+                "contact.form.sectorPlaceholder": "Sélectionnez...",
+                "contact.form.sectorFinance": "Banque & Finance",
+                "contact.form.sectorGov": "Gouvernement",
+                "contact.form.sectorPharma": "Pharma & Santé",
+                "contact.form.sectorManuf": "Manufacturing",
+                "contact.form.sectorResearch": "Recherche & Éducation",
+                "contact.form.sectorOther": "Autre",
+                "contact.form.message": "Décrivez votre projet *",
+                "contact.form.submit": "Envoyer ma demande",
+                
+                // Footer
+                "footer.desc": "Infrastructure GPU souveraine de nouvelle génération pour les entreprises marocaines.",
+                "footer.services": "Services",
+                "footer.bareMetal": "Bare Metal",
+                "footer.timeSliced": "Time-Sliced",
+                "footer.vgpu": "vGPU / MIG",
+                "footer.onDemand": "On-Demand",
+                "footer.company": "Entreprise",
+                "footer.about": "À propos",
+                "footer.team": "Équipe",
+                "footer.partners": "Partenaires",
+                "footer.blog": "Actualités",
+                "footer.resources": "Ressources",
+                "footer.documentation": "Documentation",
+                "footer.status": "Status",
+                "footer.support": "Support",
+                "footer.contact": "Contact",
+                "footer.rights": "Tous droits réservés.",
+                "footer.privacy": "Confidentialité",
+                "footer.terms": "CGU",
+                "footer.legal": "Mentions légales"
+            },
+            en: {
+                // Navigation
+                "nav.services": "Services",
+                "nav.solutions": "Solutions",
+                "nav.why": "Why Us",
+                "nav.partners": "Partners",
+                "nav.blog": "News",
+                "nav.contact": "Contact",
+                
+                // Hero
+                "hero.badge": "Morocco's First Sovereign GPU Infrastructure",
+                "hero.title1": "AI Power,",
+                "hero.title2": "Hosted in Morocco",
+                "hero.subtitle": "Next-generation GPU cloud infrastructure. DGSSI compliance. Your data stays on Moroccan soil.",
+                "hero.cta1": "Contact Us",
+                "hero.cta2": "Discover Our Services →",
+                "hero.gpuStatus": "Operational",
+                "hero.gpuAvail": "Availability",
+                
+                // Stats
+                "stats.vram": "HBM3e VRAM per GPU",
+                "stats.infiniband": "InfiniBand NDR",
+                "stats.uptime": "Guaranteed SLA Uptime",
+                "stats.support": "Local Support",
+                
+                // Values
+                "values.badge": "Our Advantages",
+                "values.title": "Why Choose DakiTech?",
+                "values.subtitle": "Infrastructure designed for Moroccan enterprise requirements",
+                "values.card1.title": "Data Sovereignty",
+                "values.card1.desc": "Your data stays in Morocco. Full compliance with DNSSI, Law 05-20 and local data protection regulations.",
+                "values.card2.title": "Maximum Performance",
+                "values.card2.desc": "Latest-generation NVIDIA H200 GPUs with 141 GB HBM3e and InfiniBand 400 Gb/s connectivity for your most demanding workloads.",
+                "values.card3.title": "24/7 Local Support",
+                "values.card3.desc": "Morocco-based technical team, French and Arabic support, guaranteed response time and personalized guidance.",
+                
+                // Services
+                "services.badge": "Our Offerings",
+                "services.title": "Flexible GPU Solutions",
+                "services.subtitle": "Plans adapted to every need, from development to production",
+                "services.dedicated": "Dedicated",
+                "services.shared": "Shared",
+                "services.virtual": "Virtual",
+                "services.flex": "Flexible",
+                "services.pool1.title": "Bare Metal",
+                "services.pool1.subtitle": "Exclusive Dedicated GPU",
+                "services.pool1.desc": "Exclusive access to full H200 GPUs for critical workloads requiring maximum performance and complete isolation.",
+                "services.pool1.f1": "Dedicated H200 GPU (141 GB VRAM)",
+                "services.pool1.f2": "Ultra-low latency guaranteed",
+                "services.pool1.f3": "Complete physical isolation",
+                "services.pool1.f4": "99.9% SLA with penalties",
+                "services.pool2.title": "Time-Sliced",
+                "services.pool2.subtitle": "Scheduled Access",
+                "services.pool2.desc": "Reserved time slots on shared GPUs. Ideal for model training and scheduled batch jobs.",
+                "services.pool2.f1": "4h/8h/12h bookable slots",
+                "services.pool2.f2": "Full access during your slot",
+                "services.pool2.f3": "Perfect for ML/DL training",
+                "services.pool2.f4": "Optimized cost vs. dedicated",
+                "services.pool3.title": "vGPU / MIG",
+                "services.pool3.subtitle": "Virtual Partitions",
+                "services.pool3.desc": "Virtualized GPU partitions with NVIDIA MIG. Cost-effective solution for development, testing, and light inference.",
+                "services.pool3.f1": "6 to 48 GB VRAM partitions",
+                "services.pool3.f2": "Hardware-guaranteed isolation",
+                "services.pool3.f3": "Ideal for dev/test & inference",
+                "services.pool3.f4": "Instant scalability",
+                "services.ondemand.title": "On-Demand",
+                "services.ondemand.subtitle": "Pay-as-you-go",
+                "services.ondemand.desc": "Hourly billing for maximum flexibility. Start in minutes, stop when you want.",
+                "services.ondemand.f1": "Precise hourly billing",
+                "services.ondemand.f2": "Provisioning in <5 minutes",
+                "services.ondemand.f3": "No minimum commitment",
+                "services.ondemand.f4": "Burst scalability",
+                
+                // Use Cases
+                "usecases.badge": "Use Cases",
+                "usecases.title": "Solutions by Sector",
+                "usecases.subtitle": "Moroccan companies from all sectors trust us",
+                "usecases.finance.title": "Banks & Finance",
+                "usecases.finance.desc": "Scoring, fraud detection, risk analysis",
+                "usecases.gov.title": "Government",
+                "usecases.gov.desc": "E-gov, document analysis, citizen services",
+                "usecases.pharma.title": "Pharma & Healthcare",
+                "usecases.pharma.desc": "Medical imaging, R&D, AI diagnostics",
+                "usecases.manufacturing.title": "Manufacturing",
+                "usecases.manufacturing.desc": "Quality control, predictive maintenance",
+                "usecases.research.title": "Research",
+                "usecases.research.desc": "HPC, simulation, model training",
+                
+                // Why
+                "why.badge": "Our Difference",
+                "why.title": "The DakiTech Advantage",
+                "why.item1.title": "100% Moroccan Infrastructure",
+                "why.item1.desc": "Sovereign datacenter, local team, data that never leaves the territory.",
+                "why.item2.title": "Cutting-Edge Technology",
+                "why.item2.desc": "NVIDIA H200, Nutanix HCI, InfiniBand - the same standards as global hyperscalers.",
+                "why.item3.title": "Expert Guidance",
+                "why.item3.desc": "From architecture to production, our engineers support you every step.",
+                "why.item4.title": "Transparent Pricing",
+                "why.item4.desc": "No hidden fees, no surprises. Custom quotes based on your actual needs.",
+                "why.cert.title": "DNSSI Compliant",
+                "why.cert.desc": "National IS Security Directive",
+                "why.iso.title": "ISO 27001",
+                "why.iso.desc": "Security management",
+                "why.residency.title": "Data Residency",
+                "why.residency.desc": "100% data in Morocco",
+                
+                // Partners
+                "partners.badge": "Ecosystem",
+                "partners.title": "Technology Partners",
+                "partners.subtitle": "We work with global infrastructure leaders",
+                "partners.nvidia": "GPU & AI Enterprise",
+                "partners.nutanix": "Hyperconverged Infrastructure",
+                
+                // Team
+                "team.badge": "Our Team",
+                "team.title": "Experts at Your Service",
+                "team.subtitle": "A multidisciplinary team passionate about cloud infrastructure",
+                "team.ceo.name": "Leadership",
+                "team.ceo.role": "Strategy & Direction",
+                "team.ceo.desc": "Vision, partnerships and business development",
+                "team.tech.name": "Technical Team",
+                "team.tech.role": "Infrastructure & DevOps",
+                "team.tech.desc": "Architecture, deployment and 24/7 operations",
+                "team.security.name": "Security",
+                "team.security.role": "SecOps & Compliance",
+                "team.security.desc": "Cybersecurity, DNSSI & Law 05-20 compliance, audits",
+                
+                // Blog
+                "blog.badge": "News",
+                "blog.title": "Latest Updates",
+                "blog.subtitle": "Stay informed about AI infrastructure developments in Morocco",
+                "blog.post1.date": "November 2025",
+                "blog.post1.title": "DakiTech Launch: Morocco Enters the Sovereign GPU Era",
+                "blog.post1.excerpt": "First DGSSI-compliant GPU cloud infrastructure in Morocco...",
+                "blog.post2.date": "November 2025",
+                "blog.post2.title": "NVIDIA H200: The New Benchmark for Generative AI",
+                "blog.post2.excerpt": "141 GB of HBM3e VRAM and 4.8 TB/s bandwidth...",
+                "blog.post3.date": "October 2025",
+                "blog.post3.title": "Digital Sovereignty: Challenges for Moroccan Businesses",
+                "blog.post3.excerpt": "Why data residency is crucial for your business...",
+                
+                // Contact
+                "contact.badge": "Contact",
+                "contact.title": "Let's Discuss Your Project",
+                "contact.subtitle": "Our team responds within 24h with a custom quote",
+                "contact.form.name": "Full Name *",
+                "contact.form.email": "Professional Email *",
+                "contact.form.company": "Company",
+                "contact.form.sector": "Sector",
+                "contact.form.sectorPlaceholder": "Select...",
+                "contact.form.sectorFinance": "Banking & Finance",
+                "contact.form.sectorGov": "Government",
+                "contact.form.sectorPharma": "Pharma & Healthcare",
+                "contact.form.sectorManuf": "Manufacturing",
+                "contact.form.sectorResearch": "Research & Education",
+                "contact.form.sectorOther": "Other",
+                "contact.form.message": "Describe Your Project *",
+                "contact.form.submit": "Send My Request",
+                
+                // Footer
+                "footer.desc": "Next-generation sovereign GPU infrastructure for Moroccan enterprises.",
+                "footer.services": "Services",
+                "footer.bareMetal": "Bare Metal",
+                "footer.timeSliced": "Time-Sliced",
+                "footer.vgpu": "vGPU / MIG",
+                "footer.onDemand": "On-Demand",
+                "footer.company": "Company",
+                "footer.about": "About",
+                "footer.team": "Team",
+                "footer.partners": "Partners",
+                "footer.blog": "News",
+                "footer.resources": "Resources",
+                "footer.documentation": "Documentation",
+                "footer.status": "Status",
+                "footer.support": "Support",
+                "footer.contact": "Contact",
+                "footer.rights": "All rights reserved.",
+                "footer.privacy": "Privacy",
+                "footer.terms": "Terms",
+                "footer.legal": "Legal"
+            },
+            ar: {
+                // Navigation
+                "nav.services": "الخدمات",
+                "nav.solutions": "الحلول",
+                "nav.why": "لماذا نحن",
+                "nav.partners": "الشركاء",
+                "nav.blog": "الأخبار",
+                "nav.contact": "اتصل بنا",
+                
+                // Hero
+                "hero.badge": "أول بنية تحتية سيادية للـ GPU في المغرب",
+                "hero.title1": "قوة الذكاء الاصطناعي،",
+                "hero.title2": "مستضافة في المغرب",
+                "hero.subtitle": "بنية تحتية سحابية GPU من الجيل الجديد. متوافقة مع DGSSI. بياناتك تبقى في التراب المغربي.",
+                "hero.cta1": "اتصل بنا",
+                "hero.cta2": "← اكتشف عروضنا",
+                "hero.gpuStatus": "تشغيلي",
+                "hero.gpuAvail": "التوفر",
+                
+                // Stats
+                "stats.vram": "VRAM HBM3e لكل GPU",
+                "stats.infiniband": "InfiniBand NDR",
+                "stats.uptime": "SLA مضمون",
+                "stats.support": "دعم محلي",
+                
+                // Values
+                "values.badge": "مزايانا",
+                "values.title": "لماذا تختار DakiTech؟",
+                "values.subtitle": "بنية تحتية مصممة لمتطلبات الشركات المغربية",
+                "values.card1.title": "سيادة البيانات",
+                "values.card1.desc": "بياناتك تبقى في المغرب. امتثال كامل للتوجيه الوطني لأمن نظم المعلومات والقانون 05-20 ولوائح حماية البيانات المحلية.",
+                "values.card2.title": "أقصى أداء",
+                "values.card2.desc": "GPUs NVIDIA H200 من أحدث جيل مع 141 GB HBM3e واتصال InfiniBand 400 Gb/s لأعباء العمل الأكثر تطلباً.",
+                "values.card3.title": "دعم محلي 24/7",
+                "values.card3.desc": "فريق تقني مقره المغرب، دعم بالفرنسية والعربية، وقت استجابة مضمون ومرافقة شخصية.",
+                
+                // Services
+                "services.badge": "عروضنا",
+                "services.title": "حلول GPU مرنة",
+                "services.subtitle": "صيغ تتكيف مع كل حاجة، من التطوير إلى الإنتاج",
+                "services.dedicated": "مخصص",
+                "services.shared": "مشترك",
+                "services.virtual": "افتراضي",
+                "services.flex": "مرن",
+                "services.pool1.title": "Bare Metal",
+                "services.pool1.subtitle": "GPU مخصص حصري",
+                "services.pool1.desc": "وصول حصري إلى GPUs H200 كاملة لأعباء العمل الحرجة التي تتطلب أقصى أداء وعزل كامل.",
+                "services.pool1.f1": "GPU H200 مخصص (141 GB VRAM)",
+                "services.pool1.f2": "زمن انتقال منخفض للغاية مضمون",
+                "services.pool1.f3": "عزل فيزيائي كامل",
+                "services.pool1.f4": "SLA 99.9% مع عقوبات",
+                "services.pool2.title": "Time-Sliced",
+                "services.pool2.subtitle": "وصول مجدول",
+                "services.pool2.desc": "فترات زمنية محجوزة على GPUs مشتركة. مثالي لتدريب النماذج والوظائف الدفعية المجدولة.",
+                "services.pool2.f1": "فترات 4h/8h/12h قابلة للحجز",
+                "services.pool2.f2": "وصول كامل خلال فترتك",
+                "services.pool2.f3": "مثالي لتدريب ML/DL",
+                "services.pool2.f4": "تكلفة محسنة مقارنة بالمخصص",
+                "services.pool3.title": "vGPU / MIG",
+                "services.pool3.subtitle": "أقسام افتراضية",
+                "services.pool3.desc": "أقسام GPU افتراضية مع NVIDIA MIG. حل اقتصادي للتطوير والاختبار والاستدلال الخفيف.",
+                "services.pool3.f1": "أقسام من 6 إلى 48 GB VRAM",
+                "services.pool3.f2": "عزل مضمون بالأجهزة",
+                "services.pool3.f3": "مثالي للتطوير/الاختبار والاستدلال",
+                "services.pool3.f4": "قابلية توسع فورية",
+                "services.ondemand.title": "On-Demand",
+                "services.ondemand.subtitle": "الدفع حسب الاستخدام",
+                "services.ondemand.desc": "فوترة بالساعة لأقصى مرونة. ابدأ في دقائق، توقف متى تريد.",
+                "services.ondemand.f1": "فوترة دقيقة بالساعة",
+                "services.ondemand.f2": "توفير في أقل من 5 دقائق",
+                "services.ondemand.f3": "لا التزام أدنى",
+                "services.ondemand.f4": "قابلية توسع انفجارية",
+                
+                // Use Cases
+                "usecases.badge": "حالات الاستخدام",
+                "usecases.title": "حلول حسب القطاع",
+                "usecases.subtitle": "شركات مغربية من جميع القطاعات تثق بنا",
+                "usecases.finance.title": "البنوك والمالية",
+                "usecases.finance.desc": "التقييم، كشف الاحتيال، تحليل المخاطر",
+                "usecases.gov.title": "الحكومة",
+                "usecases.gov.desc": "الحكومة الإلكترونية، تحليل الوثائق، خدمات المواطنين",
+                "usecases.pharma.title": "الأدوية والصحة",
+                "usecases.pharma.desc": "التصوير الطبي، البحث والتطوير، التشخيص بالذكاء الاصطناعي",
+                "usecases.manufacturing.title": "التصنيع",
+                "usecases.manufacturing.desc": "مراقبة الجودة، الصيانة التنبؤية",
+                "usecases.research.title": "البحث",
+                "usecases.research.desc": "الحوسبة عالية الأداء، المحاكاة، تدريب النماذج",
+                
+                // Why
+                "why.badge": "ما يميزنا",
+                "why.title": "ميزة DakiTech",
+                "why.item1.title": "بنية تحتية مغربية 100%",
+                "why.item1.desc": "مركز بيانات سيادي، فريق محلي، بيانات لا تغادر التراب أبداً.",
+                "why.item2.title": "تقنية متطورة",
+                "why.item2.desc": "NVIDIA H200، Nutanix HCI، InfiniBand - نفس معايير كبار مقدمي الخدمات العالميين.",
+                "why.item3.title": "مرافقة خبيرة",
+                "why.item3.desc": "من التصميم إلى الإنتاج، مهندسونا يرافقونك.",
+                "why.item4.title": "تسعير شفاف",
+                "why.item4.desc": "لا رسوم خفية، لا مفاجآت. عروض أسعار مخصصة حسب احتياجاتك الفعلية.",
+                "why.cert.title": "متوافق مع DNSSI",
+                "why.cert.desc": "التوجيه الوطني لأمن نظم المعلومات",
+                "why.iso.title": "ISO 27001",
+                "why.iso.desc": "إدارة الأمن",
+                "why.residency.title": "إقامة البيانات",
+                "why.residency.desc": "بيانات 100% في المغرب",
+                
+                // Partners
+                "partners.badge": "النظام البيئي",
+                "partners.title": "الشركاء التقنيون",
+                "partners.subtitle": "نعمل مع قادة البنية التحتية العالميين",
+                "partners.nvidia": "GPU & AI Enterprise",
+                "partners.nutanix": "Hyperconverged Infrastructure",
+                
+                // Team
+                "team.badge": "فريقنا",
+                "team.title": "خبراء في خدمتكم",
+                "team.subtitle": "فريق متعدد التخصصات شغوف بالبنية التحتية السحابية",
+                "team.ceo.name": "الإدارة",
+                "team.ceo.role": "القيادة والاستراتيجية",
+                "team.ceo.desc": "الرؤية والشراكات وتطوير الأعمال",
+                "team.tech.name": "الفريق التقني",
+                "team.tech.role": "البنية التحتية و DevOps",
+                "team.tech.desc": "التصميم والنشر والعمليات 24/7",
+                "team.security.name": "الأمن",
+                "team.security.role": "SecOps والامتثال",
+                "team.security.desc": "الأمن السيبراني، امتثال DNSSI والقانون 05-20، التدقيق",
+                
+                // Blog
+                "blog.badge": "الأخبار",
+                "blog.title": "آخر التحديثات",
+                "blog.subtitle": "ابق على اطلاع بتطورات البنية التحتية للذكاء الاصطناعي في المغرب",
+                "blog.post1.date": "نوفمبر 2025",
+                "blog.post1.title": "إطلاق DakiTech: المغرب يدخل عصر GPU السيادي",
+                "blog.post1.excerpt": "أول بنية تحتية GPU سحابية متوافقة مع DGSSI في المغرب...",
+                "blog.post2.date": "نوفمبر 2025",
+                "blog.post2.title": "NVIDIA H200: المرجع الجديد للذكاء الاصطناعي التوليدي",
+                "blog.post2.excerpt": "141 GB من VRAM HBM3e و 4.8 TB/s من عرض النطاق الترددي...",
+                "blog.post3.date": "أكتوبر 2025",
+                "blog.post3.title": "السيادة الرقمية: تحديات للشركات المغربية",
+                "blog.post3.excerpt": "لماذا إقامة البيانات أمر حاسم لعملك...",
+                
+                // Contact
+                "contact.badge": "اتصل بنا",
+                "contact.title": "لنتحدث عن مشروعك",
+                "contact.subtitle": "فريقنا يرد خلال 24 ساعة بعرض سعر مخصص",
+                "contact.form.name": "الاسم الكامل *",
+                "contact.form.email": "البريد الإلكتروني المهني *",
+                "contact.form.company": "الشركة",
+                "contact.form.sector": "القطاع",
+                "contact.form.sectorPlaceholder": "اختر...",
+                "contact.form.sectorFinance": "البنوك والمالية",
+                "contact.form.sectorGov": "الحكومة",
+                "contact.form.sectorPharma": "الأدوية والصحة",
+                "contact.form.sectorManuf": "التصنيع",
+                "contact.form.sectorResearch": "البحث والتعليم",
+                "contact.form.sectorOther": "آخر",
+                "contact.form.message": "صف مشروعك *",
+                "contact.form.submit": "أرسل طلبي",
+                
+                // Footer
+                "footer.desc": "بنية تحتية GPU سيادية من الجيل الجديد للشركات المغربية.",
+                "footer.services": "الخدمات",
+                "footer.bareMetal": "Bare Metal",
+                "footer.timeSliced": "Time-Sliced",
+                "footer.vgpu": "vGPU / MIG",
+                "footer.onDemand": "On-Demand",
+                "footer.company": "الشركة",
+                "footer.about": "من نحن",
+                "footer.team": "الفريق",
+                "footer.partners": "الشركاء",
+                "footer.blog": "الأخبار",
+                "footer.resources": "الموارد",
+                "footer.documentation": "الوثائق",
+                "footer.status": "الحالة",
+                "footer.support": "الدعم",
+                "footer.contact": "اتصل بنا",
+                "footer.rights": "جميع الحقوق محفوظة.",
+                "footer.privacy": "الخصوصية",
+                "footer.terms": "الشروط",
+                "footer.legal": "قانوني"
+            }
+        };
+
+        // Language switcher
+        let currentLang = 'fr';
+        
+        function setLanguage(lang) {
+            currentLang = lang;
+            const html = document.documentElement;
+            
+            // Set direction for Arabic
+            if (lang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', lang);
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update page title
+            const titles = {
+                fr: "DakiTech - Infrastructure GPU Souveraine du Maroc",
+                en: "DakiTech - Morocco's Sovereign GPU Infrastructure",
+                ar: "DakiTech - البنية التحتية السيادية للـ GPU في المغرب"
+            };
+            document.title = titles[lang];
+        }
+
+        // Initialize language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.getAttribute('data-lang'));
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission (placeholder)
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert(currentLang === 'fr' ? 'Merci pour votre message ! Nous vous répondrons sous 24h.' : 
+                  currentLang === 'en' ? 'Thank you for your message! We will respond within 24h.' :
+                  'شكراً لرسالتك! سنرد خلال 24 ساعة.');
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.value-card, .service-card, .usecase-card, .team-card, .blog-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
